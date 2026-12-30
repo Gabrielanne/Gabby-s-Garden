@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabby's Little Garden 🌼</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #fff5f8;
+      --bg-card: #ffffff;
+      --bg-soft: #ffe8f0;
+      --pink-primary: #e87a9f;
+      --pink-dark: #c9567d;
+      --pink-border: #f7cad8;
+      --text-main: #5c3d48;
+      --text-muted: #9c7684;
+      --sage-accent: #88a88d;
+      --shadow: 0 10px 30px rgba(232, 122, 159, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--bg-main);
+      background-image: radial-gradient(#f7cad8 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      background: var(--bg-card);
+      padding: 2.25rem 1.5rem;
+      border-radius: 28px;
+      border: 2px solid var(--pink-border);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--pink-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.75rem;
+      color: var(--pink-dark);
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 0.75rem;
+    }
+
+    .header-icons {
+      font-size: 1.25rem;
+      letter-spacing: 6px;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1.5px solid var(--pink-border);
+      color: var(--text-main);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-soft);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--pink-primary);
+      color: #ffffff;
+      border-color: var(--pink-primary);
+      box-shadow: 0 4px 12px rgba(232, 122, 159, 0.3);
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--bg-card);
+      border-radius: 28px;
+      border: 2px solid var(--pink-border);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      color: var(--pink-dark);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Category Pills */
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .cat-pill {
+      background: var(--bg-main);
+      border: 1px solid var(--pink-border);
+      color: var(--text-muted);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .cat-pill.active, .cat-pill:hover {
+      background: var(--bg-soft);
+      color: var(--pink-dark);
+      border-color: var(--pink-primary);
+    }
+
+    /* Input Row */
+    .add-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"], input[type="number"], select, textarea {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: var(--bg-main);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 14px;
+      padding: 0.65rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+      border-color: var(--pink-primary);
+      background: #fff;
+    }
+
+    .add-row input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .btn-primary {
+      background: var(--pink-primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 0.65rem 1.2rem;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--pink-dark);
+    }
+
+    /* Task List */
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-main);
+      padding: 0.75rem 1rem;
+      border-radius: 16px;
+      border: 1px solid var(--pink-border);
+      gap: 0.75rem;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .task-left input[type="checkbox"] {
+      accent-color: var(--pink-primary);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .task-text.done {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--pink-dark);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.2rem 0.4rem;
+    }
+
+    .delete-btn:hover {
+      color: var(--pink-dark);
+    }
+
+    .progress-bar {
+      text-align: right;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Simple Grid & Notes for Other Tabs */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .mini-box {
+      background: var(--bg-main);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 18px;
+      padding: 1rem;
+    }
+
+    .mini-box label {
+      display: block;
+      font-weight: 700;
+      color: var(--pink-dark);
+      margin-bottom: 0.4rem;
+      font-size: 0.92rem;
+    }
+
+    .mini-box textarea {
+      width: 100%;
+      min-height: 95px;
+      resize: vertical;
+      background: #fff;
+    }
+
+    /* Pomodoro Timer Styles */
+    .pomo-box {
+      text-align: center;
+      background: var(--bg-main);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 24px;
+      padding: 2rem 1rem;
+    }
+
+    .pomo-modes {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .pomo-mode-btn {
+      background: #fff;
+      border: 1.5px solid var(--pink-border);
+      color: var(--text-main);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pomo-mode-btn.active {
+      background: var(--pink-primary);
+      color: #fff;
+      border-color: var(--pink-primary);
+    }
+
+    .pomo-custom {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .pomo-custom input {
+      width: 72px;
+      padding: 0.35rem 0.6rem;
+      text-align: center;
+      background: #fff;
+    }
+
+    .pomo-clock {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.5rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      line-height: 1;
+      margin: 0.5rem 0 1.5rem;
+      letter-spacing: 2px;
+    }
+
+    .pomo-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pomo-sessions {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Mood Tracker Styles */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .mood-btn {
+      background: var(--bg-main);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 18px;
+      padding: 0.9rem 0.5rem;
+      cursor: pointer;
+      text-align: center;
+      font-family: 'Quicksand', sans-serif;
+      transition: all 0.2s ease;
+    }
+
+    .mood-btn:hover {
+      background: var(--bg-soft);
+      transform: translateY(-2px);
+    }
+
+    .mood-btn.selected {
+      background: var(--bg-soft);
+      border-color: var(--pink-primary);
+      box-shadow: 0 4px 12px rgba(232, 122, 159, 0.2);
+    }
+
+    .mood-emoji {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .mood-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .mood-history {
+      margin-top: 1.5rem;
+    }
+
+    .mood-history h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--pink-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    /* Gentle Reminder */
+    .reminder-card {
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe6ef 100%);
+      border: 2px dashed var(--pink-primary);
+      border-radius: 24px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .reminder-title {
+      font-weight: 700;
+      color: var(--pink-dark);
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .reminder-card p {
+      font-size: 0.95rem;
+      max-width: 520px;
+      margin: 0 auto 0.6rem;
+    }
+
+    .reminder-icons {
+      font-size: 1.15rem;
+      letter-spacing: 5px;
+    }
+
+    /* Footer & Backup */
+    footer {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .data-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      border: 1.5px solid var(--pink-border);
+      color: var(--pink-dark);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-soft);
+    }
+
+    .save-note {
+      margin-bottom: 0.35rem;
+      font-size: 0.82rem;
+    }
+
+    .signature {
+      font-weight: 600;
+      color: var(--pink-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="eyebrow">🌼 A LITTLE SPACE TO BLOOM</div>
+      <h1>Gabby's Little Garden</h1>
+      <p class="subtitle">Hello, lovely! A softer place for your plans, little wins &amp; fresh starts.</p>
+      <div class="header-icons">♡ 🐈‍⬛ 🌷</div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="todos">Daily To-Dos</button>
+      <button class="tab-btn" data-tab="habits">♡ Habits</button>
+      <button class="tab-btn" data-tab="pomodoro">⏱ Study Timer</button>
+      <button class="tab-btn" data-tab="mood">🌷 Mood Tracker</button>
+      <button class="tab-btn" data-tab="weekly">✿ Weekly Plans</button>
+      <button class="tab-btn" data-tab="yearly">✨ Yearly Goals</button>
+      <button class="tab-btn" data-tab="checkins">☁ Check-Ins</button>
+    </nav>
+
+    <!-- Main Content Card -->
+    <main class="card">
+
+      <!-- TAB 1: DAILY TO-DOS -->
+      <section id="todos" class="tab-panel active">
+        <div class="section-header">
+          <h2>Today's little list</h2>
+          <p>One thing at a time, sweetheart.</p>
+        </div>
+
+        <div class="categories" id="categoryFilter">
+          <button class="cat-pill active" data-cat="All">All</button>
+          <button class="cat-pill" data-cat="Errands">Errands</button>
+          <button class="cat-pill" data-cat="Home">Home</button>
+          <button class="cat-pill" data-cat="Study">Study</button>
+          <button class="cat-pill" data-cat="Personal">Personal</button>
+          <button class="cat-pill" data-cat="Self-Care">Self-Care</button>
+        </div>
+
+        <form class="add-row" id="todoForm">
+          <input type="text" id="todoInput" placeholder="Plant a gentle task..." required />
+          <select id="todoCat">
+            <option value="Errands">Errands</option>
+            <option value="Home">Home</option>
+            <option value="Study">Study</option>
+            <option value="Personal">Personal</option>
+            <option value="Self-Care">Self-Care</option>
+          </select>
+          <button type="submit" class="btn-primary">＋ Add task</button>
+        </form>
+
+        <ul class="task-list" id="todoList"></ul>
+        <div class="progress-bar" id="progressText">0 of 0 complete</div>
+      </section>
+
+      <!-- TAB 2: HABITS -->
+      <section id="habits" class="tab-panel">
+        <div class="section-header">
+          <h2>♡ Daily Rituals &amp; Habits</h2>
+          <p>Tiny acts of care that help you bloom.</p>
+        </div>
+        <form class="add-row" id="habitForm">
+          <input type="text" id="habitInput" placeholder="e.g., Drink morning tea, stretch, read 10 pages..." required />
+          <button type="submit" class="btn-primary">＋ Add habit</button>
+        </form>
+        <ul class="task-list" id="habitList"></ul>
+      </section>
+
+      <!-- TAB 3: STUDY / POMODORO TIMER -->
+      <section id="pomodoro" class="tab-panel">
+        <div class="section-header">
+          <h2>⏱ Study Block Timer</h2>
+          <p>1-hour deep focus blocks paired with 20-minute cozy breaks.</p>
+        </div>
+        <div class="pomo-box">
+          <div class="pomo-modes">
+            <button class="pomo-mode-btn active" data-minutes="60" data-label="Study Block">🌸 Study Block (60m)</button>
+            <button class="pomo-mode-btn" data-minutes="20" data-label="Break">🫖 Cozy Break (20m)</button>
+            <button class="pomo-mode-btn" data-minutes="5" data-label="Quick Pause">☁️ Quick Tea (5m)</button>
+          </div>
+
+          <div class="pomo-custom">
+            <label for="customMinsInput">Or set custom minutes:</label>
+            <input type="number" id="customMinsInput" min="1" max="180" placeholder="45" />
+            <button type="button" class="btn-outline" id="applyCustomBtn">Set</button>
+          </div>
+
+          <div class="pomo-clock" id="pomoDisplay">60:00</div>
+          <div class="pomo-controls">
+            <button class="btn-primary" id="pomoStartBtn">Start</button>
+            <button class="btn-outline" id="pomoResetBtn">Reset</button>
+          </div>
+          <div class="pomo-sessions">Study blocks completed today: <span id="pomoCount">0</span> 🌸</div>
+        </div>
+      </section>
+
+      <!-- TAB 4: MOOD TRACKER -->
+      <section id="mood" class="tab-panel">
+        <div class="section-header">
+          <h2>🌷 Daily Mood Garden</h2>
+          <p>Every season is welcome here—log how you're feeling today.</p>
+        </div>
+
+        <div class="mood-grid" id="moodOptions">
+          <button type="button" class="mood-btn" data-mood="Blooming 🌸">
+            <span class="mood-emoji">🌸</span>
+            <span class="mood-label">Blooming</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="Cozy & Calm 🫖">
+            <span class="mood-emoji">🫖</span>
+            <span class="mood-label">Cozy &amp; Calm</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="Steady 🌿">
+            <span class="mood-emoji">🌿</span>
+            <span class="mood-label">Steady</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="Sleepy ☁️">
+            <span class="mood-emoji">☁️</span>
+            <span class="mood-label">Sleepy</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="Rainy 🌧️">
+            <span class="mood-emoji">🌧️</span>
+            <span class="mood-label">Rainy</span>
+          </button>
+        </div>
+
+        <form class="add-row" id="moodForm">
+          <input type="text" id="moodNoteInput" placeholder="Optional: add a tiny note about your mood..." />
+          <button type="submit" class="btn-primary">♡ Log Mood</button>
+        </form>
+
+        <div class="mood-history">
+          <h3>Recent Mood Logs</h3>
+          <ul class="task-list" id="moodList"></ul>
+        </div>
+      </section>
+
+      <!-- TAB 5: WEEKLY PLANS -->
+      <section id="weekly" class="tab-panel">
+        <div class="section-header">
+          <h2>✿ Weekly Plans</h2>
+          <p>A soft overview of the days ahead.</p>
+        </div>
+        <div class="grid-2" id="weeklyGrid"></div>
+      </section>
+
+      <!-- TAB 6: YEARLY GOALS -->
+      <section id="yearly" class="tab-panel">
+        <div class="section-header">
+          <h2>✨ Yearly Dreams &amp; Goals</h2>
+          <p>Seeds you are nurturing at your own pace.</p>
+        </div>
+        <div class="grid-2">
+          <div class="mini-box">
+            <label>🌸 Personal Growth &amp; Wellness</label>
+            <textarea data-field="goal_personal" placeholder="Write your wishes here..."></textarea>
+          </div>
+          <div class="mini-box">
+            <label>📚 Study, Career &amp; Projects</label>
+            <textarea data-field="goal_career" placeholder="Write your wishes here..."></textarea>
+          </div>
+          <div class="mini-box">
+            <label>🏡 Cozy Home &amp; Lifestyle</label>
+            <textarea data-field="goal_home" placeholder="Write your wishes here..."></textarea>
+          </div>
+          <div class="mini-box">
+            <label>🎀 Little Joys &amp; Adventures</label>
+            <textarea data-field="goal_joy" placeholder="Write your wishes here..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: CHECK-INS -->
+      <section id="checkins" class="tab-panel">
+        <div class="section-header">
+          <h2>☁ Gentle Check-Ins</h2>
+          <p>Pause, breathe, and see how your heart is feeling.</p>
+        </div>
+        <div class="grid-2">
+          <div class="mini-box">
+            <label>🌷 How am I feeling today?</label>
+            <textarea data-field="checkin_mood" placeholder="Energy levels, mood, thoughts..."></textarea>
+          </div>
+          <div class="mini-box">
+            <label>✨ Three little wins lately</label>
+            <textarea data-field="checkin_wins" placeholder="Even getting out of bed counts..."></textarea>
+          </div>
+          <div class="mini-box">
+            <label>🫖 What do I need more of right now?</label>
+            <textarea data-field="checkin_need" placeholder="Rest, water, fresh air, quiet time..."></textarea>
+          </div>
+          <div class="mini-box">
+            <label>💌 A kind note to myself</label>
+            <textarea data-field="checkin_note" placeholder="Speak to yourself like a dear friend..."></textarea>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Gentle Reminder -->
+    <aside class="reminder-card">
+      <div class="reminder-title">✧ A gentle reminder</div>
+      <p>You don't have to do everything today. A small step is still a step, and rest belongs on the list too.</p>
+      <div class="reminder-icons">♡ 🌸 🫖 ✨</div>
+    </aside>
+
+    <!-- Footer -->
+    <footer>
+      <div class="data-controls">
+        <button class="btn-outline" id="exportBtn">↓ Backup / Export</button>
+        <button class="btn-outline" id="importBtn">↑ Import Data</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" />
+      </div>
+      <p class="save-note">Your dashboard saves automatically on this device.</p>
+      <p class="signature">made with a little love, a little sparkle &amp; lots of pink ✧</p>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'gabbys_little_garden_v2';
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      todos: [],
+      habits: [
+        { id: 1, text: 'Sip a warm cup of tea or water 🫖', done: false },
+        { id: 2, text: 'Step outside for a breath of fresh air 🌷', done: false }
+      ],
+      moods: [],
+      pomoCount: 0,
+      notes: {}
+    };
+
+    if (!state.moods) state.moods = [];
+    if (typeof state.pomoCount !== 'number') state.pomoCount = 0;
+
+    let currentFilter = 'All';
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // Tabs Navigation
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Category Filtering
+    document.querySelectorAll('.cat-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentFilter = pill.dataset.cat;
+        renderTodos();
+      });
+    });
+
+    // Render Todos
+    function renderTodos() {
+      const list = document.getElementById('todoList');
+      list.innerHTML = '';
+
+      const filtered = currentFilter === 'All'
+        ? state.todos
+        : state.todos.filter(t => t.category === currentFilter);
+
+      filtered.forEach(todo => {
+        const li = document.createElement('li');
+        li.className = 'task-item';
+        li.innerHTML = `
+          <div class="task-left">
+            <input type="checkbox" ${todo.done ? 'checked' : ''} />
+            <span class="task-text ${todo.done ? 'done' : ''}">${escapeHTML(todo.text)}</span>
+          </div>
+          <span class="badge">${escapeHTML(todo.category)}</span>
+          <button class="delete-btn" title="Remove">✕</button>
+        `;
+
+        li.querySelector('input').addEventListener('change', () => {
+          todo.done = !todo.done;
+          saveState();
+          renderTodos();
+        });
+
+        li.querySelector('.delete-btn').addEventListener('click', () => {
+          state.todos = state.todos.filter(t => t.id !== todo.id);
+          saveState();
+          renderTodos();
+        });
+
+        list.appendChild(li);
+      });
+
+      const doneCount = filtered.filter(t => t.done).length;
+      document.getElementById('progressText').textContent = `${doneCount} of ${filtered.length} complete`;
+    }
+
+    document.getElementById('todoForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('todoInput');
+      const cat = document.getElementById('todoCat').value;
+      if (!input.value.trim()) return;
+
+      state.todos.push({
+        id: Date.now(),
+        text: input.value.trim(),
+        category: cat,
+        done: false
+      });
+
+      input.value = '';
+      saveState();
+      renderTodos();
+    });
+
+    // Render Habits
+    function renderHabits() {
+      const list = document.getElementById('habitList');
+      list.innerHTML = '';
+
+      state.habits.forEach(habit => {
+        const li = document.createElement('li');
+        li.className = 'task-item';
+        li.innerHTML = `
+          <div class="task-left">
+            <input type="checkbox" ${habit.done ? 'checked' : ''} />
+            <span class="task-text ${habit.done ? 'done' : ''}">${escapeHTML(habit.text)}</span>
+          </div>
+          <button class="delete-btn" title="Remove">✕</button>
+        `;
+
+        li.querySelector('input').addEventListener('change', () => {
+          habit.done = !habit.done;
+          saveState();
+          renderHabits();
+        });
+
+        li.querySelector('.delete-btn').addEventListener('click', () => {
+          state.habits = state.habits.filter(h => h.id !== habit.id);
+          saveState();
+          renderHabits();
+        });
+
+        list.appendChild(li);
+      });
+    }
+
+    document.getElementById('habitForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('habitInput');
+      if (!input.value.trim()) return;
+
+      state.habits.push({
+        id: Date.now(),
+        text: input.value.trim(),
+        done: false
+      });
+
+      input.value = '';
+      saveState();
+      renderHabits();
+    });
+
+    // STUDY / POMODORO TIMER LOGIC (Default: 60m Study / 20m Break)
+    let pomoSeconds = 60 * 60;
+    let pomoDefaultMinutes = 60;
+    let pomoCurrentLabel = 'Study Block';
+    let pomoInterval = null;
+
+    const pomoDisplay = document.getElementById('pomoDisplay');
+    const pomoStartBtn = document.getElementById('pomoStartBtn');
+    const pomoCountEl = document.getElementById('pomoCount');
+    pomoCountEl.textContent = state.pomoCount;
+
+    function updatePomoDisplay() {
+      const mins = Math.floor(pomoSeconds / 60).toString().padStart(2, '0');
+      const secs = (pomoSeconds % 60).toString().padStart(2, '0');
+      pomoDisplay.textContent = `${mins}:${secs}`;
+    }
+
+    function playGentleChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(528, ctx.currentTime);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 1.2);
+      } catch (e) {}
+    }
+
+    document.querySelectorAll('.pomo-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        pomoStartBtn.textContent = 'Start';
+        document.querySelectorAll('.pomo-mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        pomoDefaultMinutes = parseInt(btn.dataset.minutes, 10);
+        pomoCurrentLabel = btn.dataset.label;
+        pomoSeconds = pomoDefaultMinutes * 60;
+        updatePomoDisplay();
+      });
+    });
+
+    document.getElementById('applyCustomBtn').addEventListener('click', () => {
+      const val = parseInt(document.getElementById('customMinsInput').value, 10);
+      if (!val || val < 1) return;
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoStartBtn.textContent = 'Start';
+      document.querySelectorAll('.pomo-mode-btn').forEach(b => b.classList.remove('active'));
+      pomoDefaultMinutes = val;
+      pomoCurrentLabel = 'Custom Session';
+      pomoSeconds = val * 60;
+      updatePomoDisplay();
+    });
+
+    pomoStartBtn.addEventListener('click', () => {
+      if (pomoInterval) {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        pomoStartBtn.textContent = 'Resume';
+      } else {
+        pomoStartBtn.textContent = 'Pause';
+        pomoInterval = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds--;
+            updatePomoDisplay();
+          } else {
+            clearInterval(pomoInterval);
+            pomoInterval = null;
+            pomoStartBtn.textContent = 'Start';
+            playGentleChime();
+            if (pomoCurrentLabel === 'Study Block') {
+              state.pomoCount++;
+              pomoCountEl.textContent = state.pomoCount;
+              saveState();
+            }
+            alert(`✨ ${pomoCurrentLabel} complete! Time for a gentle stretch or tea.`);
+            pomoSeconds = pomoDefaultMinutes * 60;
+            updatePomoDisplay();
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById('pomoResetBtn').addEventListener('click', () => {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoStartBtn.textContent = 'Start';
+      pomoSeconds = pomoDefaultMinutes * 60;
+      updatePomoDisplay();
+    });
+
+    // MOOD TRACKER LOGIC
+    let selectedMood = 'Blooming 🌸';
+    document.querySelector('.mood-btn').classList.add('selected');
+
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedMood = btn.dataset.mood;
+      });
+    });
+
+    function renderMoods() {
+      const list = document.getElementById('moodList');
+      list.innerHTML = '';
+
+      if (state.moods.length === 0) {
+        list.innerHTML = `<li class="task-item"><span class="task-text" style="color:var(--text-muted)">No moods logged yet — pick how you're feeling above 🌸</span></li>`;
+        return;
+      }
+
+      state.moods.slice().reverse().forEach(entry => {
+        const li = document.createElement('li');
+        li.className = 'task-item';
+        li.innerHTML = `
+          <div class="task-left" style="flex-direction:column; align-items:flex-start; gap:0.15rem;">
+            <div><strong>${escapeHTML(entry.mood)}</strong> <span style="font-size:0.8rem; color:var(--text-muted);">• ${escapeHTML(entry.date)}</span></div>
+            ${entry.note ? `<div style="font-size:0.9rem; color:var(--text-main);">${escapeHTML(entry.note)}</div>` : ''}
+          </div>
+          <button class="delete-btn" title="Remove">✕</button>
+        `;
+
+        li.querySelector('.delete-btn').addEventListener('click', () => {
+          state.moods = state.moods.filter(m => m.id !== entry.id);
+          saveState();
+          renderMoods();
+        });
+
+        list.appendChild(li);
+      });
+    }
+
+    document.getElementById('moodForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const noteInput = document.getElementById('moodNoteInput');
+      const now = new Date();
+      const dateStr = now.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) +
+                      ' at ' + now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+
+      state.moods.push({
+        id: Date.now(),
+        mood: selectedMood,
+        note: noteInput.value.trim(),
+        date: dateStr
+      });
+
+      noteInput.value = '';
+      saveState();
+      renderMoods();
+    });
+
+    // Build Weekly Days
+    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    const weeklyGrid = document.getElementById('weeklyGrid');
+    days.forEach(day => {
+      const div = document.createElement('div');
+      div.className = 'mini-box';
+      div.innerHTML = `
+        <label>✿ ${day}</label>
+        <textarea data-field="week_${day.toLowerCase()}" placeholder="Plans for ${day}..."></textarea>
+      `;
+      weeklyGrid.appendChild(div);
+    });
+
+    // Auto-save all textareas
+    document.querySelectorAll('textarea[data-field]').forEach(area => {
+      const key = area.dataset.field;
+      area.value = state.notes[key] || '';
+      area.addEventListener('input', () => {
+        state.notes[key] = area.value;
+        saveState();
+      });
+    });
+
+    // Export Backup
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `gabbys-garden-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Import Backup
+    const importFile = document.getElementById('importFile');
+    document.getElementById('importBtn').addEventListener('click', () => importFile.click());
+
+    importFile.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = event => {
+        try {
+          const imported = JSON.parse(event.target.result);
+          if (imported && typeof imported === 'object') {
+            state = imported;
+            saveState();
+            location.reload();
+          }
+        } catch {
+          alert('Oops! That file does not look like a valid garden backup.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    renderTodos();
+    renderHabits();
+    renderMoods();
+  </script>
+</body>
+</html>
